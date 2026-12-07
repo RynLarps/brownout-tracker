@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumaguete Brownout Tracker</title>
+<style>
+  body { font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; color: #222; line-height: 1.45; }
+  h1 { font-size: 1.5em; margin: 0.2em 0; }
+  h2 { font-size: 1.15em; margin-top: 1.6em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .muted { color: #666; font-size: 0.9em; }
+  select { font-size: 1em; padding: 4px; }
+  .item { border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+  .item.today { border-color: #c33; background: #fff6f6; }
+  .date { font-weight: 600; }
+  .tag { display: inline-block; font-size: 0.8em; padding: 1px 6px; border-radius: 4px; background: #eee; margin-right: 4px; }
+  .tag.Unplanned { background: #fde2c4; }
+  .tag.Scheduled { background: #d8e8fb; }
+  details { margin-top: 6px; }
+  details pre { white-space: pre-wrap; font-size: 0.8em; background: #f6f6f6; padding: 8px; }
+  a { color: #1a5fb4; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eee; }
+</style>
+</head>
+<body>
+<h1>Dumaguete Brownout Tracker</h1>
+<p class="muted">Power outages posted by NORECO II, checked twice a day. The poster from NORECO II is always the official notice. The places below are read from it by a computer and can be wrong, so open the poster to be sure.</p>
+
+<label for="place">Barangay or town: </label>
+<select id="place"><option value="">All places</option></select>
+
+<h2>Upcoming</h2>
+<div id="upcoming"><p class="muted">Loading…</p></div>
+
+<h2>History</h2>
+<div id="history"></div>
+
+<h2>Outages by Place</h2>
+<p class="muted">Counted from the posters saved so far.</p>
+<table id="counts"></table>
+
+<p class="muted" style="margin-top:2em">Source: <a href="https://www.noreco2.com.ph/power-outage">NORECO II Power Outage</a> and <a href="https://www.noreco2.com.ph/unplanned-power-outage">Unplanned Power Outage</a> pages. Not affiliated with NORECO II. <span id="updated"></span></p>
+
+<script>
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-PH", { weekday: "short", month: "long", day: "numeric", year: "numeric" });
+const todayISO = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Manila" });
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let rows = [];
+
+function card(r) {
+  const places = r.places.length ? r.places.join(", ") : "See poster";
+  return `<div class="item ${r.date === todayISO ? "today" : ""}">
+    <span class="tag ${r.kind}">${r.kind}</span>${r.date === todayISO ? '<span class="tag">Today</span>' : ""}
+    <div class="date">${fmt(r.date)}${r.time ? " · " + esc(r.time) : ""}</div>
+    ${r.title ? `<div class="muted">${esc(r.title)}</div>` : ""}
+    <div>${esc(places)}</div>
+    <details><summary>Poster and full text</summary>
+      <p><a href="${r.image}" target="_blank" rel="noopener">Open the official poster</a> (posted ${r.posted ? fmt(r.posted) : "unknown"})</p>
+      <pre>${esc(r.text)}</pre>
+    </details>
+  </div>`;
+}
+
+function render() {
+  const place = document.getElementById("place").value;
+  const pick = rows.filter(r => !place || r.places.includes(place));
+  const up = pick.filter(r => r.date >= todayISO).sort((a, b) => a.date.localeCompare(b.date));
+  const past = pick.filter(r => r.date < todayISO).sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById("upcoming").innerHTML = up.length ? up.map(card).join("") : '<p class="muted">No upcoming outages posted.</p>';
+  document.getElementById("history").innerHTML = past.length ? past.map(card).join("") : '<p class="muted">No past outages saved yet.</p>';
+}
+
+fetch("data/outages.json", { cache: "no-store" }).then(r => r.json()).then(data => {
+  for (const p of data.posters) {
+    for (const e of p.entries) {
+      rows.push({ ...e, kind: p.kind, title: p.title, image: p.image, posted: p.posted, text: p.text });
+    }
+  }
+  // Fill the place menu and the counts table.
+  const count = {};
+  for (const r of rows) for (const pl of r.places) count[pl] = (count[pl] || 0) + 1;
+  const names = Object.keys(count).sort();
+  const sel = document.getElementById("place");
+  for (const n of names) sel.insertAdjacentHTML("beforeend", `<option>${esc(n)}</option>`);
+  const saved = localStorage.getItem("place");
+  if (saved && names.includes(saved)) sel.value = saved;
+  sel.onchange = () => { localStorage.setItem("place", sel.value); render(); };
+  const byCount = names.sort((a, b) => count[b] - count[a]);
+  document.getElementById("counts").innerHTML = "<tr><th>Place</th><th>Outage days</th></tr>" +
+    byCount.map(n => `<tr><td>${esc(n)}</td><td>${count[n]}</td></tr>`).join("");
+  if (data.updated) document.getElementById("updated").textContent = "Last new poster found " + new Date(data.updated).toLocaleString("en-PH", { timeZone: "Asia/Manila" }) + ".";
+  render();
+}).catch(() => {
+  document.getElementById("upcoming").innerHTML = '<p class="muted">Could not load the outage list.</p>';
+});
+</script>
+</body>
+</html>
