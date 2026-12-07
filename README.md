@@ -1,26 +1,34 @@
-# Dumaguete Brownout Tracker
+# dumaguete brownout tracker
 
-A plain page that lists power outages posted by NORECO II (Negros Oriental II Electric Cooperative), with upcoming outages, past outages, and a filter by barangay or town.
+a plain page that shows when and where the next brownouts are in dumaguete (and the other NORECO II towns), plus a history of past ones by barangay.
 
-## How it works
+**try it: [rynlarps.github.io/brownout-tracker](https://rynlarps.github.io/brownout-tracker/)**
 
-1. NORECO II posts outage notices as poster images on its website: [Power Outage](https://www.noreco2.com.ph/power-outage) and [Unplanned Power Outage](https://www.noreco2.com.ph/unplanned-power-outage).
-2. Twice a day, a GitHub Action runs `scrape.py`. It finds posters it has not seen yet, reads them with OCR (tesseract), and saves the dates, times and places to `data/outages.json`.
-3. `index.html` reads that file. Old posters stay in the file, so the history keeps growing even after NORECO II removes them.
+i made this because i kept finding out about scheduled brownouts the morning they happened. NORECO II does post them, but as poster images, and the old ones disappear after a while. so i wanted one page where i can pick my barangay and see what's coming, and a history that doesn't go away.
 
-The poster is always the official notice. OCR can misread a place, so each entry links to its poster.
+## how it works
 
-## Run it yourself
+1. NORECO II posts its outage notices as images on its website: [power outage](https://www.noreco2.com.ph/power-outage) and [unplanned power outage](https://www.noreco2.com.ph/unplanned-power-outage).
+2. twice a day (6 AM and 6 PM), a github action runs `scrape.py`. it grabs any poster it hasn't seen yet, reads the text with OCR (tesseract), and pulls out the dates, times and places.
+3. everything goes into `data/outages.json`. old posters stay in there, so the history keeps growing even after NORECO II takes them down.
+4. `index.html` just reads that file. no server, no database.
 
-```bash
+## the tricky parts
+
+- **the posters are images, not text.** so i run OCR on them. they're cleanly typed so it works well, but it can still misread a word, which is why every entry links to the original poster. the poster is always the real notice.
+- **which date is which.** each poster has the date it was posted at the top, then the actual outage dates in a table. so the first date = posted, every date after that starts a new outage, and the text until the next date is where it happens.
+- **times get split.** on the scheduled posters OCR reads "8:30 A.M. -" on one line and "5:00 P.M." on the next, so i just take the first two times after each date.
+- **finding barangays.** i match the text against the 30 barangays of dumaguete and the other NORECO II towns, as whole words. matching without word boundaries tagged "Daro" in places that had nothing to do with daro.
+- **facebook.** NORECO II also posts on facebook, but scraping facebook is against its terms, so i only use their website.
+
+## run it
+
+```
 brew install tesseract
 python3 scrape.py
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+then open http://localhost:8000.
 
-## Notes
-
-- Not affiliated with NORECO II. The script checks the two public pages twice a day and only downloads posters it has not seen.
-- GitHub pauses scheduled Actions on repos with no activity for 60 days. If that happens, run the workflow once from the Actions tab.
+not affiliated with NORECO II. the script only checks two public pages twice a day and only downloads posters it hasn't seen. (github pauses scheduled actions on repos with no activity for 60 days, if that happens just run it once from the actions tab.)
