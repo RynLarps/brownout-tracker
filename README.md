@@ -9,7 +9,7 @@ i made this because i kept finding out about scheduled brownouts the morning the
 ## how it works
 
 1. NORECO II posts its outage notices as images on its website: [power outage](https://www.noreco2.com.ph/power-outage) and [unplanned power outage](https://www.noreco2.com.ph/unplanned-power-outage).
-2. twice a day (6 AM and 6 PM), a github action runs `scrape.py`. it grabs any poster it hasn't seen yet, reads the text with OCR (tesseract), and pulls out the dates, times and places.
+2. twice a day (6 AM and 6 PM philippine time), a github action runs `scrape.py`. it grabs any poster it hasn't seen yet, reads the text with OCR (tesseract), and pulls out the dates, times and places.
 3. everything goes into `data/outages.json`. old posters stay in there, so the history keeps growing even after NORECO II takes them down.
 4. `index.html` just reads that file. no server, no database.
 
