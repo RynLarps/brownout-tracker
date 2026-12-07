@@ -29,6 +29,6 @@ python3 scrape.py
 python3 -m http.server 8000
 ```
 
-then open http://localhost:8000.
+then open http://localhost:8000. on linux, use `sudo apt install tesseract-ocr` instead of brew. scrape.py only uses the python standard library, so there's nothing to pip install.
 
 not affiliated with NORECO II. the script only checks two public pages twice a day and only downloads posters it hasn't seen. (github pauses scheduled actions on repos with no activity for 60 days, if that happens just run it once from the actions tab.)
