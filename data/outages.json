@@ -1,6 +1,32 @@
 {
- "updated": "2026-12-11T11:22:15Z",
+ "updated": "2026-12-15T11:26:56Z",
  "posters": [
+  {
+   "id": "2c4ad4_3eece525ae344f788d70ab48ea2ca90b~mv2.jpg",
+   "kind": "Scheduled",
+   "image": "https://static.wixstatic.com/media/2c4ad4_3eece525ae344f788d70ab48ea2ca90b~mv2.jpg",
+   "source": "https://www.noreco2.com.ph/power-outage",
+   "first_seen": "2026-12-15",
+   "posted": "2026-12-15",
+   "title": "For Vegetation Clearing",
+   "entries": [
+    {
+     "date": "2026-12-15",
+     "time": "",
+     "places": []
+    },
+    {
+     "date": "2026-12-21",
+     "time": "8:30 A.M. - 3:00 P.M.",
+     "places": [
+      "Bagacay",
+      "Batinguel",
+      "Dumaguete City"
+     ]
+    }
+   ],
+   "text": "Date: December 15, 2026\nLy Negros Onental ll Electnc Cooperative\ne 4 SCHEDULED POWER INTERRUPTION\nDecember 21, 2026 (Monday)\n8:30 A.M. to 3:00 P.M.\nAreas Affected:\nPart of Feeder 5 of Bagacay Substation\nFrom single phase line disconnect and\ndistribution transformer at Batinguel road line\nnear DepEd Negros Island Region Regional Office\ngoing to Villa Pastora Subdivision and\nBatinguel Elementary School in Dumaguete City\nReason:\nNORECO II will convert the line from single phase line to three\nphase line and clear vegetation.\nThis is a rescheduling of the activity that was cancelled on December 15, 2026.\n\nAll works may be finished ahead of time and power may be restored earlier than scheduled, so please consider the lines always energized. Member-\nconsumer-owners in the affected areas are advised to take the necessary precautions. Please turn off all your electrical switches and once power is back,\nplease wait for five minutes before switching on your electrical switches.\nrf) Negros Oriental II Electric Cooperative (Official) FO} x @norecotwo eg ae ee Oncaea sei"
+  },
   {
    "id": "2c4ad4_a911330e37cd4932a84323bc6f4b0093~mv2.jpg",
    "kind": "Scheduled",
