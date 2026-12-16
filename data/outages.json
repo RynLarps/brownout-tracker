@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-15T11:26:56Z",
+ "updated": "2026-12-16T10:37:30Z",
  "posters": [
+  {
+   "id": "2c4ad4_05dcf0abd51e4f78a3c0d36b4f437f5c~mv2.jpg",
+   "kind": "Scheduled",
+   "image": "https://static.wixstatic.com/media/2c4ad4_05dcf0abd51e4f78a3c0d36b4f437f5c~mv2.jpg",
+   "source": "https://www.noreco2.com.ph/power-outage",
+   "first_seen": "2026-12-16",
+   "posted": "2026-12-16",
+   "title": "For Vegetation Clearing",
+   "entries": [
+    {
+     "date": "2026-12-21",
+     "time": "8:30 A.M. - 5:00 P.M.",
+     "places": [
+      "Dauin"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "time": "8:30 A.M. - 5:00 P.M.",
+     "places": [
+      "Cadawinonan",
+      "Dumaguete City"
+     ]
+    }
+   ],
+   "text": "Date: December 16, 2026 ~~\neo Negros Onental ll Electhic Cooperative _—\n<i: SCHEDULED POWER INTERRUPT ©) \\\n=> FOR VEGETATION CLEARING wiaee)\nDATE TIME AREAS\nDecember 21, 2026 |8:30 A.M. -|From single phase line\nMonday 5:00 P.M. (disconnect at District 2,\nPoblacion line going to\nDauin Fire Station at Sitio\nJawa, Barangay District 2\nin Dauin\nDecember 22, 2026/8:30 A.M. -|From single phase line\nTuesday 5:00 P.M. disconnect at Cadawinonan\nroad line going to PHCCI\nHousing in Dumaguete Cit\nAll works may be finished ahead of time and power may be restored earlier than scheduled, so please consider the lines\nalways energized. Member-consumer-owners in the affected areas are advised to take the necessary precautions. Please\nturn off all your electrical switches and once power is back, please wait for five minutes before switching on your\nelectrical switches.\n@ Negros Oriental II Electric Cooperative (Official) FOF 4 @norecotwo eo Ce ene er | aaa ae aat"
+  },
   {
    "id": "2c4ad4_3eece525ae344f788d70ab48ea2ca90b~mv2.jpg",
    "kind": "Scheduled",
